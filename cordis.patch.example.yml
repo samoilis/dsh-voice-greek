@@ -1,0 +1,30 @@
+# Append one of these blocks to ~/.dsh/profiles/web/cordis.patch.yml and restart DSH.
+# Both engines can be mounted together; they register under different provider ids.
+
+# A. Cloud: any OpenAI-compatible /audio/transcriptions endpoint.
+- insert:
+    - id: voice-greek-api
+      name: dsh-voice-greek
+      config:
+        providerId: whisper-cloud-el
+        displayName: Whisper (Greek, API)
+        engine: openai
+        languages: [auto, el, en]
+        openai:
+          baseUrl: https://api.openai.com/v1
+          model: gpt-4o-transcribe
+          apiKeyEnv: OPENAI_API_KEY
+
+# B. Local: whisper.cpp on PATH with a downloaded ggml model.
+- insert:
+    - id: voice-greek-local
+      name: dsh-voice-greek
+      config:
+        providerId: whisper-local-el
+        displayName: Whisper (Greek, local)
+        engine: whisper-cli
+        languages: [auto, el, en]
+        cli:
+          command: whisper-cli
+          modelPath: /home/manolis/models/ggml-large-v3-turbo.bin
+          threads: 4

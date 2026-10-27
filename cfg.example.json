@@ -1,0 +1,9 @@
+{
+  "engine": "openai",
+  "languages": ["auto", "el", "en"],
+  "openai": {
+    "baseUrl": "https://api.openai.com/v1",
+    "model": "whisper-1",
+    "apiKeyEnv": "OPENAI_API_KEY"
+  }
+}

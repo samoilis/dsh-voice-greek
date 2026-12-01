@@ -1,0 +1,16 @@
+# Bundle layer applied automatically when this package is installed into a
+# profile ("dsh plugin --profile <name> add <spec>") or selected as a bundle.
+# It registers one recognizer; override or extend it from the profile's own
+# cordis.patch.yml (see cordis.patch.example.yml).
+- insert:
+    - id: voice-greek-api
+      name: dsh-voice-greek
+      config:
+        providerId: whisper-cloud-el
+        displayName: Whisper (Greek, API)
+        engine: openai
+        languages: [auto, el, en]
+        openai:
+          baseUrl: https://api.openai.com/v1
+          model: gpt-4o-transcribe
+          apiKeyEnv: OPENAI_API_KEY

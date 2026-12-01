@@ -1,6 +1,7 @@
 node_modules/
-lib/
 *.log
 .DS_Store
 cfg.json
 *.wav
+.tmp/
+tools/focus/dshfocus

@@ -1,21 +1,22 @@
-# Append one of these blocks to ~/.dsh/profiles/web/cordis.patch.yml and restart DSH.
-# Both engines can be mounted together; they register under different provider ids.
+# Examples for the profile's own patch layer (~/.dsh/profiles/<name>/cordis.patch.yml).
+# The bundle already inserts the "voice-greek-api" row, so these are overrides:
+# a patch replaces a row's entire config, so restate every key you need.
+# Restart DSH after editing the file.
 
-# A. Cloud: any OpenAI-compatible /audio/transcriptions endpoint.
-- insert:
-    - id: voice-greek-api
-      name: dsh-voice-greek
-      config:
-        providerId: whisper-cloud-el
-        displayName: Whisper (Greek, API)
-        engine: openai
-        languages: [auto, el, en]
-        openai:
-          baseUrl: https://api.openai.com/v1
-          model: gpt-4o-transcribe
-          apiKeyEnv: OPENAI_API_KEY
+# A. Cloud via Groq (free tier, whisper-large-v3) instead of OpenAI.
+- id: voice-greek-api
+  config:
+    providerId: whisper-cloud-el
+    displayName: Whisper (Greek, API)
+    engine: openai
+    languages: [auto, el, en]
+    openai:
+      baseUrl: https://api.groq.com/openai/v1
+      model: whisper-large-v3
+      apiKeyEnv: GROQ_API_KEY
 
-# B. Local: whisper.cpp on PATH with a downloaded ggml model.
+# B. Add a local whisper.cpp recognizer beside the cloud one.
+#    Two rows coexist when each registers a different providerId.
 - insert:
     - id: voice-greek-local
       name: dsh-voice-greek
@@ -26,5 +27,5 @@
         languages: [auto, el, en]
         cli:
           command: whisper-cli
-          modelPath: /home/manolis/models/ggml-large-v3-turbo.bin
+          modelPath: /absolute/path/to/ggml-large-v3-turbo.bin
           threads: 4
